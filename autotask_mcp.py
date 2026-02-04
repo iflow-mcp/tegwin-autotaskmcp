@@ -841,17 +841,13 @@ async def autotask_log_time_and_update_status(params: LogTimeAndUpdateStatusInpu
         
         if "error" in status_result:
             results.append(f"❌ Status update failed: {status_result['error']}\nDetails: {status_result.get('response_text', 'No details')}")
-        else:
-            results.append(f"✅ Status updated to {params.new_status}")
-    
-    return f"Ticket {params.ticket_id} operations:\n\n" + "\n".join(results)
-
 
 # =============================================================================
 # MAIN
 # =============================================================================
 
-if __name__ == "__main__":
+def main():
+    """Main entry point for the MCP server."""
     # Validate configuration
     if not all([AUTOTASK_USERNAME, AUTOTASK_SECRET, AUTOTASK_INTEGRATION_CODE]):
         print("Warning: Autotask credentials not fully configured.")
@@ -862,3 +858,6 @@ if __name__ == "__main__":
         print("  - AUTOTASK_API_URL (optional, defaults to webservices16)")
     
     mcp.run()
+
+if __name__ == "__main__":
+    main()
